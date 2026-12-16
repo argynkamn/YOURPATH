@@ -431,7 +431,7 @@ def take_upload(user_id: int, upload_key: str, file_name: str):
 
 
 async def receive_file(user_id, file, upload_key, file_name):
-    if upload_key and filestore.is_s3():
+    if upload_key and filestore.is_remote():
         return take_upload(user_id, upload_key, file_name)
     if file is None or not file.filename:
         fail(400, "Файлды таңдаңыз", {"file": "Файлды таңдаңыз"})
@@ -447,11 +447,11 @@ class UploadIn(BaseModel):
 def start_upload(data: UploadIn, user=Depends(current_user)):
     _, ext = check_name(data.file_name)
     check_size(data.size)
-    if not filestore.is_s3():
+    if not filestore.is_remote():
         return {"mode": "server"}
     key = f"pending/{user['id']}/{uuid.uuid4().hex}{ext}"
     return {"mode": "direct", "key": key, "content_type": FILE_TYPES[ext],
-            "url": filestore.upload_url(key, FILE_TYPES[ext], data.size)}
+            "url": filestore.upload_url(key)}
 
 
 def clean_document_input(category: str, title: str, storage: str, url: str):

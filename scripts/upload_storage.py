@@ -9,6 +9,8 @@ import config  # noqa: E402,F401
 import filestore  # noqa: E402
 
 apply = "--apply" in sys.argv
+if apply and not filestore.is_remote():
+    sys.exit("STORAGE_BACKEND=supabase орнатыңыз.")
 failed = 0
 for path in sorted(p for p in filestore.ROOT.rglob("*") if p.is_file()):
     key = path.relative_to(filestore.ROOT).as_posix()
@@ -21,8 +23,7 @@ for path in sorted(p for p in filestore.ROOT.rglob("*") if p.is_file()):
     elif remote is not None:
         state, failed = "ҚАЙШЫЛЫҚ: көлемі басқа", failed + 1
     else:
-        filestore.client().upload_file(str(path), filestore.bucket(), key, ExtraArgs={
-            "ContentType": mimetypes.guess_type(key)[0] or "application/octet-stream"})
+        filestore.save(key, path.read_bytes(), mimetypes.guess_type(key)[0] or "application/octet-stream")
         ok = filestore.size_of(key) == size
         state, failed = ("жүктелді" if ok else "ҚАТЕ"), failed + (not ok)
     print(key, size, state)
