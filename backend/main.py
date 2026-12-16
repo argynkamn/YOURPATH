@@ -11,8 +11,6 @@ import psycopg2
 import psycopg2.extras
 import os
 import uuid
-import logging
-import time
 from urllib.parse import quote, urlparse
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -53,43 +51,6 @@ def describe_db_error(exc: UnicodeDecodeError) -> str:
         "Тексеріңіз: 1) PostgreSQL қосулы ма; 2) backend/config.py ішіндегі DB_USER және "
         "DB_PASSWORD дұрыс па (пайдаланушы мен құпиясөз pgAdmin-дегі сияқты болуы керек)."
     )
-logger = logging.getLogger("yourpath.performance")
-
-
-class TimedRealDictCursor(psycopg2.extras.RealDictCursor):
-    """Логирует длительность SQL без записи текста запросов и параметров."""
-
-    def execute(self, query, vars=None):
-        started = time.perf_counter()
-        try:
-            return super().execute(query, vars)
-        finally:
-            logger.info(
-                "db_sql_execute_ms=%.1f",
-                (time.perf_counter() - started) * 1000,
-            )
-
-    def fetchall(self):
-        started = time.perf_counter()
-        try:
-            return super().fetchall()
-        finally:
-            logger.info(
-                "db_fetchall_ms=%.1f",
-                (time.perf_counter() - started) * 1000,
-            )
-
-    def fetchone(self):
-        started = time.perf_counter()
-        try:
-            return super().fetchone()
-        finally:
-            logger.info(
-                "db_fetchone_ms=%.1f",
-                (time.perf_counter() - started) * 1000,
-            )
-
-
 def connect(dbname: Optional[str] = None):
     try:
         if DATABASE_URL and dbname is None:
@@ -103,23 +64,13 @@ def connect(dbname: Optional[str] = None):
 @contextmanager
 def db():
     """Бір транзакция: сәтті болса commit, қате болса rollback."""
-    connect_started = time.perf_counter()
     conn = connect()
-    logger.info(
-        "db_connect_ms=%.1f",
-        (time.perf_counter() - connect_started) * 1000,
-    )
-    db_started = time.perf_counter()
     try:
         with conn:
-            with conn.cursor(cursor_factory=TimedRealDictCursor) as cur:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 yield cur
     finally:
         conn.close()
-        logger.info(
-            "db_connection_lifecycle_ms=%.1f",
-            (time.perf_counter() - db_started) * 1000,
-        )
 def ensure_database():
     conn = connect("postgres")
     try:
@@ -150,15 +101,7 @@ app.add_middleware(
 )
 @app.middleware("http")
 async def security_headers(request, call_next):
-    request_started = time.perf_counter()
     response = await call_next(request)
-    if request.url.path == "/api/opportunities/saved":
-        logger.info(
-            "request_path=%s request_total_ms=%.1f status=%s",
-            request.url.path,
-            (time.perf_counter() - request_started) * 1000,
-            response.status_code,
-        )
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "same-origin")
@@ -684,7 +627,7 @@ def portfolio_page():
     return page("portfolio.html")
 
 
-opportunities.register(app, db, current_user)
+opportunities.register(app, db, current_user, token_hash)
 
 
 @app.get("/opportunities.html", include_in_schema=False)

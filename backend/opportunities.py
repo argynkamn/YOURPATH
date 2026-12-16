@@ -2,7 +2,8 @@
 """Мүмкіндіктер каталогы: 12 бағдарлама, API және сақталғандар."""
 
 from datetime import date, datetime, timezone
-from fastapi import Depends, HTTPException
+from typing import Optional
+from fastapi import Depends, Header, HTTPException
 
 
 COLS = (
@@ -440,7 +441,7 @@ def status_of(row, now):
     return "open" if row["deadline"] else row["status"]
 
 
-def register(app, db, current_user):
+def register(app, db, current_user, token_hash):
 
     def load(where="", args=()):
         with db() as cur:
@@ -582,27 +583,41 @@ def register(app, db, current_user):
         }
 
     @app.get("/api/opportunities/saved")
-    def saved(user=Depends(current_user)):
-        # Fetch saved IDs and their opportunity records in one database round-trip.
-        # current_user is still checked separately by FastAPI for authentication.
+    def saved(authorization: Optional[str] = Header(default=None)):
+        # Authenticate and fetch saved opportunities in one database connection.
+        if not authorization or not authorization.startswith("Bearer "):
+            raise HTTPException(status_code=401, detail={"message": "Жүйеге кіру қажет"})
+
         with db() as cur:
             cur.execute(
                 """
-                SELECT o.*
-                FROM user_saved_opportunities AS s
-                JOIN opportunities AS o ON o.id = s.opportunity_id
-                WHERE s.user_id = %s
+                SELECT u.id AS _authenticated_user_id, o.*
+                FROM sessions AS s
+                JOIN users AS u ON u.id = s.user_id
+                LEFT JOIN user_saved_opportunities AS saved
+                    ON saved.user_id = u.id
+                LEFT JOIN opportunities AS o
+                    ON o.id = saved.opportunity_id
+                WHERE s.token_hash = %s
+                  AND s.expires_at > now()
                 """,
-                (user["id"],)
+                (token_hash(authorization[7:]),)
             )
             rows = cur.fetchall()
+
+        if not rows:
+            raise HTTPException(
+                status_code=401,
+                detail={"message": "Сессия аяқталды, қайта кіріңіз"}
+            )
 
         now = datetime.now(timezone.utc)
         items = [
             {**row, "status": status_of(row, now)}
             for row in rows
+            if row["id"] is not None
         ]
-        ids = [row["id"] for row in rows]
+        ids = [row["id"] for row in items]
         return {"ids": ids, "items": items}
 
     @app.get("/api/opportunities/saved/count")
