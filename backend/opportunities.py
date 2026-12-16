@@ -583,21 +583,42 @@ def register(app, db, current_user):
 
     @app.get("/api/opportunities/saved")
     def saved(user=Depends(current_user)):
-        ids = saved_ids(user)
-
-        return {
-            "ids": ids,
-            "items": load(
-                "WHERE id = ANY(%s)",
-                (ids,)
+        # Fetch saved IDs and their opportunity records in one database round-trip.
+        # current_user is still checked separately by FastAPI for authentication.
+        with db() as cur:
+            cur.execute(
+                """
+                SELECT o.*
+                FROM user_saved_opportunities AS s
+                JOIN opportunities AS o ON o.id = s.opportunity_id
+                WHERE s.user_id = %s
+                """,
+                (user["id"],)
             )
-        }
+            rows = cur.fetchall()
+
+        now = datetime.now(timezone.utc)
+        items = [
+            {**row, "status": status_of(row, now)}
+            for row in rows
+        ]
+        ids = [row["id"] for row in rows]
+        return {"ids": ids, "items": items}
 
     @app.get("/api/opportunities/saved/count")
     def count(user=Depends(current_user)):
-        return {
-            "count": len(saved_ids(user))
-        }
+        # COUNT(*) avoids loading every saved ID into Python.
+        with db() as cur:
+            cur.execute(
+                """
+                SELECT COUNT(*) AS count
+                FROM user_saved_opportunities
+                WHERE user_id = %s
+                """,
+                (user["id"],)
+            )
+            row = cur.fetchone()
+        return {"count": row["count"]}
 
     @app.get("/api/opportunities/{oid}")
     def detail(oid: int):
