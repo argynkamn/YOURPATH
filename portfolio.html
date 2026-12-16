@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOURPATH — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261214">
+<script src="js/auth.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/profile.js" defer></script>
+<script src="js/universities.js" defer></script>
+<script src="js/university-data.js" defer></script>
+<script src="js/portfolio.js" defer></script>
+</head>
+<body data-protected="true" style="visibility:hidden">
+<div class="p" style="width:100%">
+<div class="bl" aria-hidden="true" style="width:26.25rem;height:26.25rem;background:#8B9BFF;top:-7.5rem;right:-5rem"></div>
+<div class="navwrap">
+        <div class="w">
+            <nav class="nav" aria-label="Негізгі мәзір">
+
+                <a class="logo" href="index.html">YOUR<i>PATH</i></a>
+
+                <div class="links">
+                    <a href="index.html">Басты бет</a>
+                    <a href="universities.html">Университеттер</a>
+                    <a href="opportunities.html">Мүмкіндіктер</a>
+                    <a href="portfolio.html" class="on">Портфолио</a>
+                    <a href="goals.html">My Goals</a>
+                    <a href="profile.html">Кабинет</a>
+                </div>
+
+                <div class="top" id="authSlot"></div>
+
+            </nav>
+        </div>
+    </div>
+<div class="w">
+<div class="bar" style="margin:0.5rem 0 0.375rem"><div><h1 style="font-size:2.5rem;margin:0 0 0.5rem">Portfolio</h1><p class="sm" style="margin:0;font-size:1rem">Құжаттарыңыз бір жерде сақталады: бір рет қосасыз, барлық университетке қолданылады</p></div><div style="display:flex;gap:0.625rem;flex-wrap:wrap"><a class="btn b2" id="backBtn" href="goals.html" hidden></a><button class="btn b3" type="button" id="addBtn">+ Құжат қосу</button></div></div>
+<p class="sm" id="statusMsg" role="status" style="font-size:1rem">Жүктелуде…</p>
+<div class="alert" id="pageMsg" role="alert" hidden style="margin-top:0.75rem"></div>
+<div id="pfMain" hidden>
+<section class="glass box pf-form" id="formBox" hidden aria-label="Құжат қосу">
+<h3 id="formTitle">Құжат қосу</h3>
+<form id="docForm" novalidate>
+<div class="fg">
+<label class="in">Санат<select id="fCategory"></select><span class="fe" id="eCategory" hidden></span></label>
+<label class="in">Атауы (міндетті емес)<input id="fTitle" type="text" maxlength="120" placeholder="Мысалы: IELTS сертификаты 2025" autocomplete="off"><span class="fe" id="eTitle" hidden></span></label>
+</div>
+<div class="pf-mode" role="radiogroup" aria-label="Жүктеу тәсілі">
+<label class="ck"><input type="radio" name="fMode" value="file" checked> Файл жүктеу</label>
+<label class="ck"><input type="radio" name="fMode" value="link"> Сілтеме</label>
+</div>
+<label class="in" id="fileWrap">Файл (PDF, JPG, PNG, DOC, DOCX · 10 МБ дейін)<input id="fFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"><span class="fe" id="eFile" hidden></span></label>
+<label class="in" id="urlWrap" hidden>Сілтеме<input id="fUrl" type="url" placeholder="https://..." autocomplete="off"><span class="fe" id="eUrl" hidden></span></label>
+<div class="alert" id="formMsg" role="alert" hidden></div>
+<div style="display:flex;gap:0.625rem;flex-wrap:wrap;margin-top:0.375rem"><button class="btn b1" type="submit" id="saveBtn">Сақтау</button><button class="btn b2" type="button" id="cancelBtn">Бас тарту</button></div>
+</form>
+</section>
+<section class="glass box" aria-label="Дайындық">
+<div class="bar" style="margin:0 0 0.75rem"><h3 style="margin:0">Құжаттар дайындығы</h3><span class="sm" id="sumTxt"></span></div>
+<div class="pg" id="sumPg" style="--v:0"><i></i></div>
+</section>
+<div id="cats" class="pf-grid"></div>
+</div>
+<footer class="foot">
+
+            <span class="logo" style="font-size:1.125rem">
+                YOUR<i>PATH</i>
+            </span>
+
+            <span>© YOURPATH</span>
+
+        </footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

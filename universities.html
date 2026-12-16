@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YOURPATH — University Finder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css?v=20261214">
+
+    <script src="js/auth.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/profile.js" defer></script>
+    <script src="js/universities.js" defer></script>
+    <script src="js/university-data.js" defer></script>
+</head>
+
+<body data-protected="true" style="visibility:hidden">
+
+<div class="p" style="width:100%">
+
+    <div class="bl" aria-hidden="true"
+         style="width:26.25rem;height:26.25rem;background:#8B9BFF;top:-7.5rem;right:-5rem">
+    </div>
+
+    <div class="navwrap">
+        <div class="w">
+            <nav class="nav" aria-label="Негізгі мәзір">
+
+                <a class="logo" href="index.html">YOUR<i>PATH</i></a>
+
+                <div class="links">
+                    <a href="index.html">Басты бет</a>
+                    <a href="universities.html" class="on">Университеттер</a>
+                    <a href="opportunities.html">Мүмкіндіктер</a>
+                    <a href="portfolio.html">Портфолио</a>
+                    <a href="goals.html">My Goals</a>
+                    <a href="profile.html">Кабинет</a>
+                </div>
+
+                <div class="top" id="authSlot"></div>
+
+            </nav>
+        </div>
+    </div>
+
+    <div class="w">
+
+        <div class="bar" style="margin:0.5rem 0 0.375rem">
+            <div>
+                <h1 style="font-size:2.5rem;margin:0 0 0.5rem">
+                    University Finder
+                </h1>
+
+                <p class="sm" style="margin:0;font-size:1rem">
+                    Профиліңізге сай шетелдік университеттер
+                </p>
+            </div>
+        </div>
+
+        <!-- Профиль толтырылмаған жағдайда -->
+        <section id="gate" hidden role="status">
+            <div class="glass gate">
+
+                <h2>Профиль толтырылмаған</h2>
+
+                <p data-gate-message>
+                    Университеттерді көру үшін алдымен жеке кабинетіңіздегі ақпаратты толтырыңыз.
+                    Сіздің мәліметтеріңізге қарай университеттерді ұсынамыз.
+                </p>
+
+                <a class="btn b1"
+                   href="profile.html"
+                   style="min-height:3.25rem">
+                    Профильді толтыру
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Университеттер -->
+        <div id="finder" hidden style="margin-top:1.25rem">
+
+            <div class="side">
+
+                <!-- Сүзгілер -->
+                <aside class="glass"
+                       style="padding:1.375rem"
+                       aria-label="Сүзгі">
+
+                    <strong style="font-size:1.125rem;display:block;margin-bottom:1rem">
+                        Сүзгі
+                    </strong>
+
+                    <label class="fl" for="fQuery">
+                        Іздеу
+                        <input id="fQuery" type="search" placeholder="Атауы, ел, бағыт" autocomplete="off">
+                    </label>
+
+                    <label class="fl">
+                        Ел немесе құрлық
+
+                        <select id="fRegion">
+                            <option>Барлығы</option>
+                            <option>Еуропа</option>
+                            <option>Азия</option>
+                            <option>Солтүстік Америка</option>
+                        </select>
+                    </label>
+
+                    <label class="fl">
+                        Оқу құны
+
+                        <select id="fCost">
+                            <option>Кез келген</option>
+                            <option>~$5 000 дейін</option>
+                            <option>~$15 000 дейін</option>
+                            <option>~$30 000 дейін</option>
+                        </select>
+                    </label>
+
+                    <label class="fl">
+                        Білім деңгейі
+
+                        <select id="fLevel">
+                            <option>Бакалавриат</option>
+                            <option>Магистратура</option>
+                            <option>Докторантура</option>
+                        </select>
+                    </label>
+
+                    <label class="ck">
+                        <input type="checkbox" id="fGrant">
+                        Тек грант/стипендиясы барлар
+                    </label>
+
+                    <button class="btn b1"
+                            type="button"
+                            id="applyBtn"
+                            style="width:100%;margin-top:0.625rem">
+                        Қолдану
+                    </button>
+
+                    <button class="linkbtn"
+                            type="button"
+                            id="clearBtn">
+                        Тазалау
+                    </button>
+
+                </aside>
+
+                <!-- Нәтижелер -->
+                <div>
+
+                    <div id="qChip" class="qchip" hidden>
+                        <span id="qText"></span>
+
+                        <button type="button"
+                                id="qClear"
+                                aria-label="Іздеуді өшіру">
+                            ×
+                        </button>
+                    </div>
+
+                    <div id="results"></div>
+
+                    <p class="sm"
+                       id="noRes"
+                       hidden
+                       style="font-size:1rem;margin:1.5rem 0">
+                        Ештеңе табылмады. Сүзгіні өзгертіп көріңіз.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="foot">
+
+            <span class="logo" style="font-size:1.125rem">
+                YOUR<i>PATH</i>
+            </span>
+
+            <span>© YOURPATH</span>
+
+        </footer>
+
+    </div>
+</div>
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite">
+</div>
+
+</body>
+</html>

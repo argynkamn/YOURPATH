@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YOURPATH — Мүмкіндіктер</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css?v=20261214">
+
+    <script src="js/auth.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/opportunities.js?v=20261214" defer></script>
+</head>
+
+<body data-protected="true" style="visibility:hidden">
+
+<div class="p" style="width:100%">
+
+    <div class="bl" aria-hidden="true"
+         style="width:26.25rem;height:26.25rem;background:#8B9BFF;top:-7.5rem;right:-5rem">
+    </div>
+
+    <div class="navwrap">
+        <div class="w">
+            <nav class="nav" aria-label="Негізгі мәзір">
+
+                <a class="logo" href="index.html">YOUR<i>PATH</i></a>
+
+                <div class="links">
+                    <a href="index.html">Басты бет</a>
+                    <a href="universities.html">Университеттер</a>
+                    <a href="opportunities.html" class="on">Мүмкіндіктер</a>
+                    <a href="portfolio.html">Портфолио</a>
+                    <a href="goals.html">My Goals</a>
+                    <a href="profile.html">Кабинет</a>
+                </div>
+
+                <div class="top" id="authSlot"></div>
+
+            </nav>
+        </div>
+    </div>
+
+    <div class="w">
+        <header class="op-head">
+            <h1>Курстар мен мүмкіндіктер</h1>
+        </header>
+
+        <form class="glass op-search" id="opForm" role="search">
+            <input type="search" id="q" placeholder="Атауы, ұйым, ел немесе кілт сөз" aria-label="Іздеу" autocomplete="off">
+            <button class="btn b1" type="submit">Іздеу</button>
+        </form>
+        <div class="op-filters"><select id="country" aria-label="Ел"><option value="">Барлық елдер</option><option value="us">АҚШ</option><option value="uk">Ұлыбритания</option><option value="de">Германия</option><option value="it">Италия</option><option value="ch">Швейцария</option><option value="es">Испания</option><option value="kz">Қазақстан</option><option value="other">Басқа елдер</option></select><select id="funding" aria-label="Қаржыландыру"><option value="">Қаржыландыру</option><option value="full">Толық</option><option value="partial">Жартылай</option><option value="unknown">Берілмеген</option></select><select id="format" aria-label="Формат"><option value="">Формат</option><option value="offline">Офлайн</option><option value="online">Онлайн</option></select><select id="age" aria-label="Жас"><option value="">Жас: бәрі</option><option value="u18">18 жасқа дейін</option><option value="18-20">18–20</option><option value="21-25">21–25</option><option value="26+">26+</option><option value="none">Шектеу көрсетілмеген</option></select></div>
+        <div class="op-chips" id="opChips" role="group" aria-label="Санат"></div>
+        <p class="sm op-count" id="opCount" role="status"></p>
+        <div class="op-grid" id="opList"></div>
+        <div class="glass op-empty" id="opState" hidden><p></p><button class="btn b1" type="button"></button></div>
+        <dialog class="op-dialog" id="opDialog"></dialog>
+
+        <footer class="foot">
+            <span class="logo" style="font-size:1.125rem">YOUR<i>PATH</i></span>
+            <span>© YOURPATH</span>
+        </footer>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

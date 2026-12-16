@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOURPATH — Университет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261214">
+<script src="js/auth.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/profile.js" defer></script>
+<script src="js/universities.js" defer></script>
+<script src="js/university-data.js" defer></script>
+<script src="js/university.js" defer></script>
+</head>
+<body data-protected="true" style="visibility:hidden">
+<div class="p" style="width:100%">
+<div class="bl" aria-hidden="true" style="width:26.25rem;height:26.25rem;background:#8B9BFF;top:-7.5rem;right:-5rem"></div>
+<div class="navwrap">
+        <div class="w">
+            <nav class="nav" aria-label="Негізгі мәзір">
+
+                <a class="logo" href="index.html">YOUR<i>PATH</i></a>
+
+                <div class="links">
+                    <a href="index.html">Басты бет</a>
+                    <a href="universities.html" class="on">Университеттер</a>
+                    <a href="opportunities.html">Мүмкіндіктер</a>
+                    <a href="portfolio.html">Портфолио</a>
+                    <a href="goals.html">My Goals</a>
+                    <a href="profile.html">Кабинет</a>
+                </div>
+
+                <div class="top" id="authSlot"></div>
+
+            </nav>
+        </div>
+    </div>
+<div class="w">
+<p class="crumb"><a href="universities.html">Университеттер</a> / <span id="crumbName">…</span></p>
+<p class="sm" id="statusMsg" role="status" style="font-size:1rem">Жүктелуде…</p>
+<section id="notFound" hidden role="alert"><div class="glass gate"><h2>Университет табылмады</h2><p>Сілтеме дұрыс емес немесе университет каталогта жоқ.</p><a class="btn b1" href="universities.html" style="min-height:3.25rem">Университеттерге оралу</a></div></section>
+<div id="uni" hidden>
+<div class="navy dhead"><div class="ring big" id="ring" hidden data-t="0%" style="--v:0"></div>
+<div style="flex:1;min-width:15rem"><h1 id="uName"></h1><span id="uPlace" style="color:#C7D2EE"></span><div class="tags" id="uTags"></div></div>
+<div style="display:flex;gap:0.625rem;flex-wrap:wrap"><button class="btn b3" type="button" id="goalBtn" aria-pressed="false">My Goals-ке қосу</button><a class="btn b2" id="siteBtn" href="#" target="_blank" rel="noopener">Ресми сайт</a></div></div>
+<div class="alert" id="pageMsg" role="alert" hidden></div>
+<div class="note" id="profileNote" hidden><div><b>Профиль толтырылмаған</b>Талаптарды өз көрсеткіштеріңізбен салыстыру үшін жеке кабинетті толтырыңыз.</div><a class="btn b1" href="profile.html">Профильді толтыру</a></div>
+<div class="two"><div>
+<section class="glass box"><h3>Университет туралы</h3><p class="sm" id="uAbout" style="font-size:0.9375rem;margin:0"></p></section>
+<section class="glass box"><h3>Мамандықтар</h3><div class="chips" id="uSpecs" style="margin:0"></div></section>
+<section class="glass box"><h3>Қабылдау талаптары</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Талап</th><th>Университет</th><th>Сіздің көрсеткіш</th><th>Күйі</th></tr></thead><tbody id="reqBody"></tbody></table></div><p class="sm" id="reqSummary" style="margin:0.75rem 0 0"></p></section>
+<section class="glass box"><h3>Қажетті құжаттар</h3><div id="docList" class="doclist"></div><div class="pg" id="docPg" style="--v:0;margin:0.75rem 0 0.375rem"><i></i></div><p class="sm" id="docTxt" style="margin:0"></p><p class="dis" id="docHint">Құжат күйі Portfolio-дағы құжаттарыңызға қарай автоматты анықталады: бір құжат барлық сәйкес университеттерге қолданылады.</p></section>
+<section class="glass box"><h3>Менің ескертпем</h3><label class="in" style="margin:0">Ескертпе (ең көбі 300 таңба)<textarea id="goalNote" placeholder="Мысалы: IELTS-ті наурызға дейін тапсыру" disabled></textarea><span class="help" id="noteCount">0 / 300</span><span class="fe" id="noteErr" hidden></span></label><button class="btn b1" type="button" id="noteBtn" style="margin-top:0.75rem" disabled>Ескертпені сақтау</button></section>
+</div><aside>
+<div class="glass card" style="margin-bottom:1.25rem"><h3 style="font-size:1.125rem">Қысқаша</h3><dl class="kv"><dt>Деңгей</dt><dd id="sLevels"></dd><dt>Оқу құны</dt><dd id="sCost"></dd><dt>Грант</dt><dd id="sSch"></dd><dt>Сәйкестік</dt><dd id="sMatch">—</dd></dl></div>
+<div class="glass card"><h3 style="font-size:1.125rem">Өтінім мерзімдері</h3><div id="deadlines"></div></div>
+</aside></div>
+<p class="dis">Демо деректер: нақты талаптар мен мерзімдерді университеттің ресми сайтынан тексеріңіз.</p>
+</div>
+<footer class="foot">
+
+            <span class="logo" style="font-size:1.125rem">
+                YOUR<i>PATH</i>
+            </span>
+
+            <span>© YOURPATH</span>
+
+        </footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

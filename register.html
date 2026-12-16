@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="kk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>YOURPATH — Тіркелу</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+        <link rel="stylesheet" href="css/style.css?v=20261214">
+
+        <script src="js/auth.js" defer></script>
+    </head>
+
+    <body>
+        <div class="p" style="width:100%">
+            <div class="bl" aria-hidden="true" style="width:26.25rem;height:26.25rem;background:#8B9BFF;top:-7.5rem;right:-5rem"></div>
+
+            <div class="navwrap">
+                <div class="w">
+                    <nav class="nav">
+                        <a class="logo" href="index.html">YOUR<i>PATH</i></a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="w">
+                <section class="sec" style="padding-top:2rem">
+                    <div class="authgrid">
+
+                        <div class="ap">
+                            <a class="logo" href="index.html" style="color:#fff;font-size:1.625rem">
+                                YOUR<i style="color:#FFB547">PATH</i>
+                            </a>
+
+                            <div>
+                                <h2>Жолыңды бастайық</h2>
+                                <p>Бірнеше секундта тіркеліп, жетістіктеріңді жинай бастаңыз.</p>
+                            </div>
+
+                            <span class="sm" style="color:#C7D2EE">Өз жолыңды таңда</span>
+                        </div>
+
+                        <div class="af">
+                            <h2>Тіркелу</h2>
+
+                            <p class="sm" style="margin:0 0 1.375rem;font-size:0.9375rem">
+                                Жаңа тіркелгі жасаңыз
+                            </p>
+
+                            <form id="registerForm" novalidate>
+                                <div class="alert" data-form-error role="alert" hidden></div>
+
+                                <label class="in">
+                                    Аты-жөні
+                                    <input name="full_name" type="text" autocomplete="name" placeholder="Аты-жөніңіз">
+                                    <span class="fe" data-error-for="full_name" hidden></span>
+                                </label>
+
+                                <label class="in">
+                                    Электрондық пошта
+                                    <input name="email" type="email" autocomplete="email" placeholder="name@mail.kz">
+                                    <span class="fe" data-error-for="email" hidden></span>
+                                </label>
+
+                                <label class="in">
+                                    Құпиясөз
+
+                                    <span class="pw">
+                                        <input name="password" type="password" autocomplete="new-password" placeholder="Кемінде 8 таңба, әріп және сан">
+
+                                        <button class="eye" type="button" aria-label="Құпиясөзді көрсету" aria-pressed="false">
+                                            <svg class="e1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+
+                                            <svg class="e2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M3 3l18 18"/>
+                                                <path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.4-1"/>
+                                                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                                            </svg>
+                                        </button>
+                                    </span>
+
+                                    <span class="fe" data-error-for="password" hidden></span>
+                                </label>
+
+                                <label class="in">
+                                    Құпиясөзді қайталаңыз
+
+                                    <span class="pw">
+                                        <input name="password2" type="password" autocomplete="new-password" placeholder="Құпиясөзді қайта енгізіңіз">
+
+                                        <button class="eye" type="button" aria-label="Құпиясөзді көрсету" aria-pressed="false">
+                                            <svg class="e1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+
+                                            <svg class="e2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M3 3l18 18"/>
+                                                <path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.4-1"/>
+                                                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                                            </svg>
+                                        </button>
+                                    </span>
+
+                                    <span class="fe" data-error-for="password2" hidden></span>
+                                </label>
+
+                                <button class="btn b1" type="submit" style="width:100%">
+                                    Тіркелу
+                                </button>
+                            </form>
+
+                            <div class="or">Тіркелгіңіз бар ма?</div>
+
+                            <a class="btn b2" href="login.html" style="width:100%">
+                                Кіру
+                            </a>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,178 @@
+
+<!doctype html>
+<html lang="kk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>YOURPATH — Басты бет</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+        <link rel="stylesheet" href="css/style.css?v=20261214">
+
+        <script src="js/auth.js" defer></script>
+        <script src="js/main.js" defer></script>
+        <script src="js/universities.js" defer></script>
+        <script src="js/home.js" defer></script>
+    </head>
+
+    <body data-protected="true" style="visibility:hidden">
+        <div class="p" style="width:100%">
+
+            <div class="bl" aria-hidden="true" style="width:26.25rem;height:26.25rem;background:#8B9BFF;top:-7.5rem;right:-5rem"></div>
+            <div class="bl" aria-hidden="true" style="width:22.5rem;height:22.5rem;background:#FFC48A;top:38.75rem;left:-7.5rem"></div>
+
+            <div class="navwrap">
+                <div class="w">
+                    <nav class="nav" aria-label="Негізгі мәзір">
+                        <a class="logo" href="index.html">YOUR<i>PATH</i></a>
+
+                        <div class="links">
+                            <a href="index.html" class="on">Басты бет</a>
+                            <a href="universities.html">Университеттер</a>
+                            <a href="opportunities.html">Мүмкіндіктер</a>
+                            <a href="portfolio.html">Портфолио</a>
+                            <a href="goals.html">My Goals</a>
+                            <a href="profile.html">Кабинет</a>
+                        </div>
+
+                        <div class="top" id="authSlot"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="w">
+
+                <section class="hero">
+                    <div>
+                        <span class="tag">Университет таңдаудан түсуге дейін</span>
+
+                        <h1>Армандаған университетке <em>апаратын жол</em></h1>
+
+                        <p class="lead">
+                            YOURPATH өзіңіздің көрсеткіштеріңізге сай шетелдік университеттерді, гранттар мен стипендияларды табуға және түсуге дайындалуға көмектеседі.
+                        </p>
+
+                        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                            <a class="btn b3" href="universities.html" style="min-height:3.375rem;font-size:1rem">Университет табу</a>
+                            <a class="btn b2" href="#how" style="min-height:3.375rem">Қалай жұмыс істейді</a>
+                        </div>
+                    </div>
+
+                    <div class="navy" id="matchCard">
+                        <strong style="font-size:1.25rem">Сәйкестік үлгісі</strong>
+
+                        <div id="matchList" aria-live="polite">
+                            <p style="margin:0;color:#C7D2EE;font-size:0.9375rem">Сәйкестік есептелуде…</p>
+                        </div>
+
+                        <a class="btn b3" href="universities.html?all=1" style="width:100%;margin-top:0.5rem">Барлық университеттер</a>
+                    </div>
+                </section>
+
+
+                <section class="sec" id="how">
+                    <h2>Қалай жұмыс істейді</h2>
+
+                    <p class="sm" style="margin:0 0 1.375rem;font-size:1rem">
+                        Төрт қадамда таңдаудан түсуге дайындыққа дейін.
+                    </p>
+
+                    <div class="g4">
+                        <div class="glass card">
+                            <div class="step">1</div>
+                            <h3>Профильді толтырыңыз</h3>
+                            <p class="sm" style="margin:0;font-size:0.9375rem">
+                                GPA, тіл деңгейі, мамандық пен бюджетті көрсетіңіз.
+                            </p>
+                        </div>
+
+                        <div class="glass card">
+                            <div class="step">2</div>
+                            <h3>Университеттерді қараңыз</h3>
+                            <p class="sm" style="margin:0;font-size:0.9375rem">
+                                Қазір сай, мақсатты және қосымша нұсқаларды көріңіз.
+                            </p>
+                        </div>
+
+                        <div class="glass card">
+                            <div class="step">3</div>
+                            <h3>Мақсатқа қосыңыз</h3>
+                            <p class="sm" style="margin:0;font-size:0.9375rem">
+                                Таңдағаныңызды My Goals-те сақтап, талаптарды бақылаңыз.
+                            </p>
+                        </div>
+
+                        <div class="glass card">
+                            <div class="step">4</div>
+                            <h3>Құжаттарды дайындаңыз</h3>
+                            <p class="sm" style="margin:0;font-size:0.9375rem">
+                                Портфолиоңыз мақсатқа байланысты, дайын құжаттар көрінеді.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sec">
+                    <h2>Танымал бағыттар</h2>
+
+                    <p class="sm" style="margin:0 0 1.125rem;font-size:1rem">
+                        Оқу бағытын таңдап, университеттерді қараңыз.
+                    </p>
+
+                    <div class="glass search" style="margin-bottom:1.25rem">
+                        <input type="search" id="dirSearch" placeholder="Бағытты іздеу: мысалы, IT немесе Медицина" aria-label="Бағытты іздеу" autocomplete="off">
+<button class="btn b3" type="button" id="dirGo" style="min-height:3.25rem">Іздеу</button>
+                    </div>
+
+                    <p class="sm" id="dirEmpty" hidden style="font-size:1rem">
+                        Ештеңе табылмады. Басқа сөзбен іздеп көріңіз.
+                    </p>
+
+                    <div class="g3" id="dirList">
+                        <a class="tile c1" href="universities.html?direction=IT">
+                            <strong>IT және ақпараттық технологиялар</strong>
+                            <span class="sm">Университеттерді көру →</span>
+                        </a>
+
+                        <a class="tile c2" href="universities.html?direction=Инженерия">
+                            <strong>Инженерия</strong>
+                            <span class="sm">Университеттерді көру →</span>
+                        </a>
+
+                        <a class="tile c3" href="universities.html?direction=Бизнес">
+                            <strong>Бизнес және экономика</strong>
+                            <span class="sm">Университеттерді көру →</span>
+                        </a>
+
+                        <a class="tile c4" href="universities.html?direction=Медицина">
+                            <strong>Медицина</strong>
+                            <span class="sm">Университеттерді көру →</span>
+                        </a>
+
+                        <a class="tile c1" href="universities.html?q=Дизайн">
+                            <strong>Дизайн және өнер</strong>
+                            <span class="sm">Университеттерді көру →</span>
+                        </a>
+
+                        <a class="tile c3" href="universities.html?q=Жаратылыстану">
+                            <strong>Жаратылыстану ғылымдары</strong>
+                            <span class="sm">Университеттерді көру →</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="sec"><div class="bar"><div><h2 style="margin:0 0 0.375rem">Гранттар мен стипендиялар, курстар және конкурстар</h2></div></div><div class="g3"><article class="glass card"><div class="th c1" style="height:4.5rem;align-items:center;padding:0 1.125rem"><strong style="font-size:1.25rem">Курстар</strong></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">IELTS-ке дайындық курсы (үлгі)</span><span class="kind">Онлайн</span></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Бағдарламалау негіздері (үлгі)</span><span class="kind">Онлайн</span></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Жазғы мектеп (үлгі)</span><span class="kind">Офлайн</span></div><a class="btn b2" href="opportunities.html?type=course" style="margin-top:0.375rem">Барлық курстар</a></article><article class="glass card"><div class="th c2" style="height:4.5rem;align-items:center;padding:0 1.125rem"><strong style="font-size:1.25rem">Конкурстар</strong></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Халықаралық олимпиада (үлгі)</span><span class="kind">Олимпиада</span></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Жастар жобалары конкурсы (үлгі)</span><span class="kind">Жоба</span></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Эссе конкурсы (үлгі)</span><span class="kind">Эссе</span></div><a class="btn b2" href="opportunities.html?type=contest" style="margin-top:0.375rem">Барлық конкурстар</a></article><article class="glass card"><div class="th c3" style="height:4.5rem;align-items:center;padding:0 1.125rem"><strong style="font-size:1.25rem">Гранттар мен стипендиялар</strong></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Chevening · Ұлыбритания</span><span class="kind">Толық грант</span></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Stipendium Hungaricum · Венгрия</span><span class="kind">Толық грант</span></div><div class="row" style="margin:0;min-height:2.875rem;border-top:1px solid #EEF1F8"><span style="font-size:0.9375rem">Болашақ · Қазақстан</span><span class="kind">Толық грант</span></div><a class="btn b2" href="#" data-soon style="margin-top:0.375rem">Барлық гранттар</a></article></div></section>
+
+                <footer class="foot">
+                    <span class="logo" style="font-size:1.125rem">YOUR<i>PATH</i></span>
+
+                    <span>© YOURPATH</span>
+                </footer>
+
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </body>
+</html>
